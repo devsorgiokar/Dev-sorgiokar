@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deva & Yuvraj Builders</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    padding: 40px;
+    text-align: center;
+    animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+header h1 {
+    font-size: 40px;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* NAVBAR */
+nav {
+    background: #222;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f1c40f;
+    transform: scale(1.1);
+}
+
+/* SECTION */
+section {
+    padding: 50px 20px;
+    text-align: center;
+    animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.service-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+
+.service-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: #3498db;
+    color: white;
+}
+
+/* CONTACT */
+.contact {
+    background: #2c3e50;
+    color: white;
+    padding: 40px;
+}
+
+.contact p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* QUERY FORM */
+form {
+    max-width: 400px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    animation: popUp 1s ease;
+}
+
+@keyframes popUp {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+form button {
+    background: #3498db;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    background: #2c3e50;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    animation: popUp 0.6s ease;
+}
+
+.popup-content button {
+    margin-top: 15px;
+    padding: 8px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Deva & Yuvraj Builders</h1>
+    <p>Builder & Construction Material Supply</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="#query">Query</a>
+</nav>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="services">
+        <div class="service-box">🏗 Building Construction</div>
+        <div class="service-box">🧱 Cement, Bricks & Sand Supply</div>
+        <div class="service-box">🚚 Material Transportation</div>
+        <div class="service-box">🏠 House Renovation</div>
+        <div class="service-box">📐 Interior & Exterior Work</div>
+        <div class="service-box">🛠 Contractor Services</div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>📞 9699069382</p>
+    <p>📞 8999265977</p>
+    <p>Owners: Deva & Yuvraj</p>
+</section>
+
+<section id="query">
+    <h2>For Any Query</h2>
+    <form onsubmit="showPopup(); return false;">
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <textarea placeholder="Your Query" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Thank You!</h2>
+        <p>Your query has been submitted.</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+function showPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
